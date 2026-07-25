@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
 
+import { NavPills } from "@/components/nav-pills";
 import { getSession } from "@/lib/session";
 
 import { LogoutButton } from "./logout-button";
@@ -17,17 +17,14 @@ export default async function DashboardLayout({
   }
 
   return (
-    <div className="flex min-h-full flex-1 flex-col">
-      <header className="flex items-center justify-between border-b border-black/10 px-6 py-3 dark:border-white/15">
-        <Link href="/posts" className="font-semibold">
-          Our Studio
-        </Link>
-        <div className="flex items-center gap-4 text-sm">
-          <span className="opacity-60">{session.username}</span>
-          <LogoutButton />
-        </div>
-      </header>
-      <main className="mx-auto w-full max-w-4xl flex-1 p-6">{children}</main>
+    <div className="relative flex min-h-dvh flex-1 flex-col bg-cream">
+      <NavPills />
+      {/* Logout sits top-right, out of the way of the centered pill nav. */}
+      <div className="fixed right-3 top-[calc(env(safe-area-inset-top)+10px)] z-100 sm:right-5 sm:top-[calc(env(safe-area-inset-top)+18px)]">
+        <LogoutButton />
+      </div>
+      {/* Pad the top so content clears the fixed nav on every screen. */}
+      <main className="flex-1 pt-19.5 sm:pt-25">{children}</main>
     </div>
   );
 }

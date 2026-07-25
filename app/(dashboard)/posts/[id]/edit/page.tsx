@@ -1,9 +1,11 @@
 import { notFound } from "next/navigation";
 
 import { PostForm } from "@/components/post-form";
+import { type Category, DEFAULT_CATEGORY } from "@/lib/categories";
 import { getPost } from "@/lib/posts";
+import { APP_NAME } from "@/lib/site";
 
-export const metadata = { title: "Sửa bài viết · Our Studio" };
+export const metadata = { title: `Sửa kỷ niệm · ${APP_NAME}` };
 
 // `params` is a Promise in Next.js 16.
 export default async function EditPostPage({
@@ -17,16 +19,16 @@ export default async function EditPostPage({
   if (!post) notFound();
 
   return (
-    <div className="flex flex-col gap-6">
-      <h1 className="text-2xl font-semibold">Sửa bài viết</h1>
-      <PostForm
-        initial={{
-          id: post.id,
-          title: post.title,
-          content: post.content,
-          published: post.published,
-        }}
-      />
-    </div>
+    <PostForm
+      heading="Sửa kỷ niệm"
+      initial={{
+        id: post.id,
+        title: post.title,
+        content: post.content,
+        category: (post.category as Category) ?? DEFAULT_CATEGORY,
+        tags: post.tags,
+        published: post.published,
+      }}
+    />
   );
 }

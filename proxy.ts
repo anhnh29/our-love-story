@@ -25,10 +25,10 @@ export async function proxy(req: NextRequest) {
   );
   const isLoggedIn = Boolean(session.isLoggedIn);
 
-  // Already signed in and hitting /login → send to the dashboard.
+  // Already signed in and hitting /login → send to the home page.
   if (pathname === "/login") {
     if (isLoggedIn) {
-      return NextResponse.redirect(new URL("/posts", req.url));
+      return NextResponse.redirect(new URL("/home", req.url));
     }
     return res;
   }
@@ -47,5 +47,12 @@ export async function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/login", "/posts/:path*", "/api/posts/:path*", "/api/upload/:path*"],
+  matcher: [
+    "/",
+    "/login",
+    "/home",
+    "/posts/:path*",
+    "/api/posts/:path*",
+    "/api/upload/:path*",
+  ],
 };

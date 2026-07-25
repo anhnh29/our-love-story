@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { CATEGORIES, DEFAULT_CATEGORY } from "@/lib/categories";
+
 export const loginSchema = z.object({
   username: z.string().min(1, "Vui lòng nhập tài khoản").max(100),
   password: z.string().min(1, "Vui lòng nhập mật khẩu").max(200),
@@ -9,6 +11,11 @@ export const postInputSchema = z.object({
   title: z.string().trim().min(1, "Tiêu đề không được để trống").max(200),
   content: z.string().max(1_000_000),
   coverUrl: z.url().max(2000).nullish(),
+  category: z.enum(CATEGORIES).default(DEFAULT_CATEGORY),
+  tags: z
+    .array(z.string().trim().min(1).max(50))
+    .max(20, "Tối đa 20 tag")
+    .default([]),
   published: z.boolean().default(false),
 });
 

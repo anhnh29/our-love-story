@@ -1,48 +1,239 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * OurStory design system — a warm, romantic "love story" theme.
+ * Tokens and primitives extracted from files/OurStory.html. Light-only by
+ * design; the aesthetic is a cream/pink palette so there is no dark variant.
+ */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@theme {
+  /* Palette */
+  --color-cream: #fff5e4;
+  --color-cream-deep: #fff0e0;
+  --color-blush: #ffe3e1;
+  --color-pink: #ffd1d1;
+  --color-coral: #ff9494;
+  --color-coral-strong: #ff7a7a;
+  --color-coral-soft: #ffb0b0;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Text browns */
+  --color-ink: #5b3a3a; /* body-strong */
+  --color-ink-heading: #7a4a4a; /* headings */
+  --color-ink-muted: #9c6b6b; /* labels */
+  --color-ink-soft: #a97a7a; /* captions */
+  --color-ink-faint: #b98080; /* subtle */
+  --color-accent: #c05a5a; /* accent text / chips */
+
+  /* Type */
+  --font-sans: var(--font-nunito), system-ui, sans-serif;
+  --font-display: var(--font-quicksand), system-ui, sans-serif;
+  --font-script: var(--font-caveat), cursive;
+
+  /* Radii */
+  --radius-card: 24px;
+  --radius-field: 16px;
+
+  /* Soft pink glow shadows */
+  --shadow-glow-sm: 0 10px 30px rgba(255, 148, 148, 0.15);
+  --shadow-glow: 0 16px 40px rgba(255, 148, 148, 0.22);
+  --shadow-glow-lg: 0 20px 60px rgba(255, 148, 148, 0.3);
+
+  /* Keyframes (from the wireframe) */
+  --animate-float: floatBlob 7s ease-in-out infinite;
+  --animate-float-slow: floatBlobSlow 9s ease-in-out infinite;
+  --animate-pop-in: popIn 0.5s ease both;
+  --animate-tick: tickPulse 2s ease-in-out infinite;
+
+  @keyframes floatBlob {
+    0%,
+    100% {
+      transform: translateY(0) translateX(0);
+    }
+    50% {
+      transform: translateY(-22px) translateX(14px);
+    }
+  }
+  @keyframes floatBlobSlow {
+    0%,
+    100% {
+      transform: translateY(0) translateX(0);
+    }
+    50% {
+      transform: translateY(18px) translateX(-16px);
+    }
+  }
+  @keyframes popIn {
+    from {
+      opacity: 0;
+      transform: scale(0.92) translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+  @keyframes tickPulse {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.04);
+    }
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
 }
 
-/* Styling for TipTap-authored content, both in the editor and when rendered. */
+/* ---------------------------------------------------------------------------
+ * Reusable primitives — keep pages consistent with the wireframe.
+ * ------------------------------------------------------------------------- */
+
+/* Decorative floating blob, absolutely positioned by callers. */
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  filter: blur(2px);
+}
+
+/* Primary coral gradient button. */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: var(--radius-field);
+  background: linear-gradient(135deg, var(--color-coral), var(--color-coral-strong));
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(255, 148, 148, 0.45);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 14px 30px rgba(255, 148, 148, 0.55);
+}
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* Secondary / ghost button. */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.75rem 1.25rem;
+  border: 2px solid var(--color-blush);
+  border-radius: var(--radius-field);
+  background: #fff;
+  color: var(--color-ink-heading);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.btn-ghost:hover:not(:disabled) {
+  border-color: var(--color-coral);
+}
+.btn-ghost:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* White rounded card. */
+.card {
+  background: #fff;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-glow-sm);
+}
+
+/* Text input / select / textarea. */
+.field {
+  width: 100%;
+  padding: 13px 18px;
+  border-radius: var(--radius-field);
+  border: 2px solid var(--color-blush);
+  background: #fff;
+  /* 16px minimum prevents iOS Safari auto-zoom on focus. */
+  font-size: 16px;
+  color: var(--color-ink);
+  outline: none;
+  font-family: var(--font-sans);
+  transition: border-color 0.2s;
+}
+.field:focus {
+  border-color: var(--color-coral);
+}
+.field::placeholder {
+  color: color-mix(in srgb, var(--color-ink-faint) 70%, transparent);
+}
+
+/* Field label. */
+.field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-ink-muted);
+  margin-bottom: 6px;
+}
+
+/* Pill chip / tag. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  background: var(--color-blush);
+  color: var(--color-accent);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------------
+ * TipTap-authored content — editor and rendered detail view.
+ * ------------------------------------------------------------------------- */
 .rich-text {
   line-height: 1.7;
+  color: var(--color-ink);
 }
 .rich-text > * + * {
   margin-top: 0.85em;
 }
 .rich-text h1 {
+  font-family: var(--font-display);
   font-size: 1.75rem;
   font-weight: 700;
+  color: var(--color-ink-heading);
 }
 .rich-text h2 {
+  font-family: var(--font-display);
   font-size: 1.4rem;
   font-weight: 700;
+  color: var(--color-ink-heading);
 }
 .rich-text h3 {
+  font-family: var(--font-display);
   font-size: 1.15rem;
   font-weight: 600;
+  color: var(--color-ink-heading);
 }
 .rich-text ul {
   list-style: disc;
@@ -53,25 +244,25 @@ body {
   padding-left: 1.5rem;
 }
 .rich-text a {
-  color: #2563eb;
+  color: var(--color-accent);
   text-decoration: underline;
 }
 .rich-text blockquote {
-  border-left: 3px solid currentColor;
+  border-left: 3px solid var(--color-pink);
   padding-left: 1rem;
-  opacity: 0.8;
+  color: var(--color-ink-soft);
 }
 .rich-text pre {
-  background: color-mix(in srgb, currentColor 10%, transparent);
+  background: color-mix(in srgb, var(--color-blush) 60%, transparent);
   padding: 0.75rem 1rem;
-  border-radius: 0.5rem;
+  border-radius: 0.75rem;
   overflow-x: auto;
 }
 .rich-text img,
 .rich-text video {
   max-width: 100%;
   height: auto;
-  border-radius: 0.5rem;
+  border-radius: 0.75rem;
 }
 .rich-text .ProseMirror:focus {
   outline: none;

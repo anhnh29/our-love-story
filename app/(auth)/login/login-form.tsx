@@ -42,40 +42,47 @@ export function LoginForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-4">
-      <label className="flex flex-col gap-1.5 text-sm">
-        <span className="font-medium">Tài khoản</span>
-        <input
-          name="username"
-          autoComplete="username"
-          required
-          className="rounded-md border border-black/15 bg-transparent px-3 py-2 outline-none focus:border-blue-500 dark:border-white/20"
-        />
+    <form onSubmit={onSubmit} className="flex flex-col">
+      <label htmlFor="username" className="field-label">
+        Tài khoản
       </label>
+      <input
+        id="username"
+        name="username"
+        autoComplete="username"
+        required
+        placeholder="you@ourlove.com"
+        className="field mb-4"
+      />
 
-      <label className="flex flex-col gap-1.5 text-sm">
-        <span className="font-medium">Mật khẩu</span>
-        <input
-          name="password"
-          type="password"
-          autoComplete="current-password"
-          required
-          className="rounded-md border border-black/15 bg-transparent px-3 py-2 outline-none focus:border-blue-500 dark:border-white/20"
-        />
+      <label htmlFor="password" className="field-label">
+        Mật khẩu
       </label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        autoComplete="current-password"
+        required
+        placeholder="••••••••"
+        className="field mb-7"
+      />
 
       {error && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="mb-4 text-sm font-semibold text-accent">
           {error}
         </p>
       )}
 
-      <button
-        type="submit"
-        disabled={pending}
-        className="rounded-md bg-foreground px-4 py-2 font-medium text-background disabled:opacity-50"
-      >
-        {pending ? "Đang đăng nhập…" : "Đăng nhập"}
+      <button type="submit" disabled={pending} className="btn-primary w-full">
+        {pending ? (
+          <>
+            <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/70 border-t-transparent" />
+            Đang vào nhà…
+          </>
+        ) : (
+          "Vào nhà thôi 🏡"
+        )}
       </button>
     </form>
   );
@@ -86,6 +93,6 @@ export function LoginForm() {
  * same-origin absolute paths — `//evil.com` would otherwise be an open redirect.
  */
 function safeNext(next: string | null): string {
-  if (!next || !next.startsWith("/") || next.startsWith("//")) return "/posts";
+  if (!next || !next.startsWith("/") || next.startsWith("//")) return "/home";
   return next;
 }

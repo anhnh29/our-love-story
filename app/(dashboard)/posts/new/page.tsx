@@ -1,12 +1,20 @@
 import { PostForm } from "@/components/post-form";
+import { DEFAULT_CATEGORY } from "@/lib/categories";
+import { APP_NAME } from "@/lib/site";
 
-export const metadata = { title: "Viết bài mới · Our Studio" };
+export const metadata = { title: `Viết kỷ niệm mới · ${APP_NAME}` };
 
 export default function NewPostPage() {
   return (
-    <div className="flex flex-col gap-6">
-      <h1 className="text-2xl font-semibold">Viết bài mới</h1>
-      <PostForm initial={{ title: "", content: "", published: false }} />
-    </div>
+    <PostForm
+      heading="Viết một kỷ niệm mới"
+      initial={{
+        title: "",
+        content: "",
+        category: DEFAULT_CATEGORY,
+        tags: [],
+        published: false,
+      }}
+    />
   );
 }

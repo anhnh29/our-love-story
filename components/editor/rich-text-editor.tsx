@@ -57,14 +57,13 @@ export function RichTextEditor({
   }
 
   if (!editor) {
-    return (
-      <div className="min-h-[380px] rounded-md border border-black/15 dark:border-white/20" />
-    );
+    return <div className="min-h-95 rounded-2xl border-2 border-blush" />;
   }
 
   return (
-    <div className="rounded-md border border-black/15 dark:border-white/20">
-      <div className="flex flex-wrap items-center gap-1 border-b border-black/10 p-2 dark:border-white/15">
+    <div className="overflow-hidden rounded-2xl border-2 border-blush bg-white">
+      {/* Toolbar scrolls horizontally on small screens rather than wrapping. */}
+      <div className="flex items-center gap-1.5 overflow-x-auto border-b-2 border-blush p-2.5 whitespace-nowrap">
         <ToolbarButton
           active={editor.isActive("bold")}
           onClick={() => editor.chain().focus().toggleBold().run()}
@@ -98,7 +97,7 @@ export function RichTextEditor({
           ❝
         </ToolbarButton>
 
-        <span className="mx-1 h-5 w-px bg-black/15 dark:bg-white/20" />
+        <span className="mx-1 h-5 w-px shrink-0 bg-pink" />
 
         <ToolbarButton
           onClick={() => fileInputRef.current?.click()}
@@ -145,8 +144,8 @@ function ToolbarButton({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className={`rounded px-2 py-1 text-sm disabled:opacity-50 ${
-        active ? "bg-black/10 dark:bg-white/20" : "hover:bg-black/5 dark:hover:bg-white/10"
+      className={`inline-flex h-9 min-w-9 shrink-0 items-center justify-center rounded-[10px] px-2.5 font-display text-sm font-bold text-ink-heading transition-colors disabled:opacity-50 ${
+        active ? "bg-pink" : "bg-blush hover:bg-pink"
       }`}
     >
       {children}
