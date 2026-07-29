@@ -1,3 +1,9 @@
+onlyBuiltDependencies:
+  - '@prisma/engines'
+  - prisma
+  - '@swc/core'
+  - esbuild
+
 ignoredBuiltDependencies:
   - sharp
   - unrs-resolver

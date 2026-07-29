@@ -1,0 +1,41 @@
+// Prisma schema — Postgres (Neon) via the pg driver adapter.
+// Docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Post {
+  id        String   @id @default(cuid())
+  title     String
+  content   String // HTML produced by the TipTap editor
+  coverUrl  String?
+  category  String   @default("Kỷ niệm") // one of lib/categories.ts CATEGORIES
+  tags      String[] @default([]) // freeform hashtags, e.g. ["#dalat", "#roadtrip"]
+  published Boolean  @default(false)
+  createdBy String // "1" or "2" — matches the hardcoded user ids
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  media MediaAsset[]
+
+  @@index([createdAt(sort: Desc)])
+}
+
+model MediaAsset {
+  id        String   @id @default(cuid())
+  postId    String?
+  url       String
+  key       String   @unique // R2 object key, used to delete the object later
+  type      String // "image" | "video"
+  createdAt DateTime @default(now())
+
+  post Post? @relation(fields: [postId], references: [id], onDelete: SetNull)
+
+  @@index([postId])
+}
