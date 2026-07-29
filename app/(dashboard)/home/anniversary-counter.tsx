@@ -4,6 +4,42 @@ import { useEffect, useState } from "react";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
+/** Add `n` calendar months to a date, clamping the day (e.g. Jan 31 → Feb 28). */
+function addMonths(date: Date, n: number): Date {
+  const day = date.getDate();
+  const r = new Date(date);
+  r.setDate(1);
+  r.setMonth(r.getMonth() + n);
+  const lastDay = new Date(r.getFullYear(), r.getMonth() + 1, 0).getDate();
+  r.setDate(Math.min(day, lastDay));
+  return r;
+}
+
+/**
+ * Calendar-aware "months / days / hours" elapsed between two instants. Months
+ * vary in length, so this counts whole calendar months first, then the leftover
+ * days and hours from that anchor — not a naive division.
+ */
+function monthsDaysHours(startMs: number, nowMs: number) {
+  const start = new Date(startMs);
+  const now = new Date(nowMs);
+  if (now.getTime() <= start.getTime()) return { months: 0, days: 0, hours: 0 };
+
+  let months =
+    (now.getFullYear() - start.getFullYear()) * 12 +
+    (now.getMonth() - start.getMonth());
+  let anchor = addMonths(start, months);
+  if (anchor.getTime() > now.getTime()) {
+    months -= 1;
+    anchor = addMonths(start, months);
+  }
+
+  const rem = now.getTime() - anchor.getTime();
+  const days = Math.floor(rem / 86_400_000);
+  const hours = Math.floor((rem % 86_400_000) / 3_600_000);
+  return { months, days, hours };
+}
+
 /**
  * Live "how long we've been together" counter. The ticking digits carry
  * `suppressHydrationWarning` because the server render and the first client
@@ -13,21 +49,17 @@ export function AnniversaryCounter({ start }: { start: number }) {
   const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
-    const timer = setInterval(() => setNow(Date.now()), 1000);
+    // Smallest unit shown is hours, so a per-minute tick is plenty.
+    const timer = setInterval(() => setNow(Date.now()), 60_000);
     return () => clearInterval(timer);
   }, []);
 
-  const diff = Math.max(0, now - start);
-  const days = Math.floor(diff / 86_400_000);
-  const hours = Math.floor((diff % 86_400_000) / 3_600_000);
-  const minutes = Math.floor((diff % 3_600_000) / 60_000);
-  const seconds = Math.floor((diff % 60_000) / 1000);
+  const { months, days, hours } = monthsDaysHours(start, now);
 
   const units = [
-    { value: String(days), label: "ngày", lead: true },
+    { value: String(months), label: "tháng", lead: true },
+    { value: String(days), label: "ngày", lead: false },
     { value: pad(hours), label: "giờ", lead: false },
-    { value: pad(minutes), label: "phút", lead: false },
-    { value: pad(seconds), label: "giây", lead: false },
   ];
 
   return (

@@ -19,7 +19,7 @@ export default function HomePage() {
       <div className="blob bottom-[14%] left-[10%] h-35 w-35 bg-coral opacity-30 animate-float" />
 
       <p className="relative z-10 mb-3 font-display text-[13px] font-bold uppercase tracking-[3px] text-ink-faint">
-        bên nhau được
+        đếm ngày bên em
       </p>
 
       <AnniversaryCounter start={start} />

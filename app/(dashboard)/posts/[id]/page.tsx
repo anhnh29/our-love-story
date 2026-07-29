@@ -33,7 +33,7 @@ export default async function PostDetailPage({
         href="/posts"
         className="mb-5 inline-flex items-center gap-1.5 font-display text-[13px] font-bold text-accent hover:underline"
       >
-        ← Quay lại Feed
+        ← Quay lại
       </Link>
 
       <div

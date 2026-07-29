@@ -3,22 +3,22 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-// The floating glass pill nav from the wireframe: Home · Soạn bài · Feed.
+// The floating glass pill nav from the wireframe: Home · Đăng bài · Feed.
 // Fixed top-center; active tab derived from the current path.
 const LINKS = [
-  { href: "/home", label: "Home", match: (p: string) => p === "/home" },
+  { href: "/home", label: "Trang chủ", match: (p: string) => p === "/home" },
   {
     // Feed = the posts list and any post detail/edit view, but NOT the
-    // "new" route — that belongs to "Soạn bài".
+    // "new" route — that belongs to "Đăng bài".
     href: "/posts",
-    label: "Feed",
+    label: "Bản tin",
     match: (p: string) =>
       p === "/posts" ||
       (p.startsWith("/posts/") && !p.startsWith("/posts/new")),
   },
   {
     href: "/posts/new",
-    label: "Soạn bài",
+    label: "Đăng bài",
     match: (p: string) => p.startsWith("/posts/new"),
   },
 ];
