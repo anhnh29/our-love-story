@@ -8,11 +8,6 @@ import { usePathname } from "next/navigation";
 const LINKS = [
   { href: "/home", label: "Home", match: (p: string) => p === "/home" },
   {
-    href: "/posts/new",
-    label: "Soạn bài",
-    match: (p: string) => p.startsWith("/posts/new"),
-  },
-  {
     // Feed = the posts list and any post detail/edit view, but NOT the
     // "new" route — that belongs to "Soạn bài".
     href: "/posts",
@@ -20,6 +15,11 @@ const LINKS = [
     match: (p: string) =>
       p === "/posts" ||
       (p.startsWith("/posts/") && !p.startsWith("/posts/new")),
+  },
+  {
+    href: "/posts/new",
+    label: "Soạn bài",
+    match: (p: string) => p.startsWith("/posts/new"),
   },
 ];
 

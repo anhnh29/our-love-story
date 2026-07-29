@@ -68,7 +68,14 @@ lib/
   api.ts         shared route-handler error mapping
   validators.ts  zod schemas
 components/editor/          TipTap editor + custom video node
+components/pwa-icon.tsx     shared JSX for generated PWA icons
 proxy.ts                    outer route gate (Next 16 name for middleware)
+app/serwist/[path]/route.ts builds & serves the service worker on demand
+app/sw.ts                   service worker source (runtime caching rules)
+app/manifest.ts             Web App Manifest
+app/apple-icon.tsx          iOS home-screen icon (Next.js file convention)
+app/icons/icon-*/route.tsx  manifest icons, generated with next/og
+app/offline/page.tsx        offline fallback (no auth required)
 ```
 
 ### Authorization is two-layer — keep it that way
@@ -98,6 +105,31 @@ Post HTML comes from TipTap on the client and is rendered back with
 **before the value is stored**. If you add an editor extension that emits a new
 tag or attribute, add it to the allowlist in `lib/sanitize.ts` or it will be
 silently stripped.
+
+## PWA: Serwist, not next-pwa
+
+Next.js 16 runs Turbopack by default for both `dev` and `build`. `next-pwa` /
+`@ducanh2912/next-pwa` hook in via a webpack plugin and don't run under
+Turbopack at all — so the base plan's PWA library choice doesn't work here.
+`@serwist/turbopack` is the Turbopack-native replacement: instead of writing
+`public/sw.js` at build time, the service worker is built on demand by
+`app/serwist/[path]/route.ts` (a real Route Handler).
+
+**Regex matchers in `app/sw.ts` test the full URL, not the pathname.**
+Serwist's `RegExpRoute` runs `regExp.exec(url.href)` against
+`"http://host/api/posts"`, not `"/api/posts"`. A `^`-anchored pattern like
+`/^\/api\//` therefore never matches, and the rule silently falls through to
+whatever's registered after it — this let `/api/posts` get cached under
+`defaultCache`'s generic `/api/*` rule despite a rule that looked correct.
+Use function matchers that check `pathname` explicitly instead of RegExp,
+matching the style `defaultCache` itself uses.
+
+**Test precache/offline-fallback behavior with `pnpm build && pnpm start`, not
+`pnpm dev`.** Even under Turbopack, `next dev` has no static build output for
+Serwist to glob, so the precache manifest is always empty in dev and
+`app/offline` never gets exercised. `runtimeCaching` is intentionally forced
+to `NetworkOnly` for everything in dev (see the `NODE_ENV` check in
+`app/sw.ts`) since caching can't be meaningfully tested there anyway.
 
 ## Prisma 7 specifics
 

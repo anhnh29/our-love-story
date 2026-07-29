@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 
+import { CoverUpload } from "@/components/cover-upload";
 import { RichTextEditor } from "@/components/editor/rich-text-editor";
 import { CATEGORIES, type Category } from "@/lib/categories";
 
@@ -10,6 +11,7 @@ export interface PostFormValues {
   id?: string;
   title: string;
   content: string;
+  coverUrl: string | null;
   category: Category;
   tags: string[];
   published: boolean;
@@ -27,6 +29,7 @@ export function PostForm({
 
   const [title, setTitle] = useState(initial.title);
   const [content, setContent] = useState(initial.content);
+  const [coverUrl, setCoverUrl] = useState<string | null>(initial.coverUrl);
   const [category, setCategory] = useState<Category>(initial.category);
   const [tagsInput, setTagsInput] = useState(initial.tags.join(", "));
   const [published, setPublished] = useState(initial.published);
@@ -54,7 +57,14 @@ export function PostForm({
         {
           method: isEdit ? "PUT" : "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ title, content, category, tags, published }),
+          body: JSON.stringify({
+            title,
+            content,
+            coverUrl,
+            category,
+            tags,
+            published,
+          }),
         },
       );
 
@@ -105,6 +115,10 @@ export function PostForm({
         placeholder="Tiêu đề kỷ niệm hôm nay..."
         className="field mb-4 font-display text-xl! font-bold"
       />
+
+      <div className="mb-4">
+        <CoverUpload value={coverUrl} onChange={setCoverUrl} />
+      </div>
 
       <div className="mb-4 flex flex-col gap-3.5 sm:flex-row">
         <div className="sm:flex-1">

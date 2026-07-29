@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+<template id="__bundler_thumbnail" data-bg-color="#FFE3E1">
+  <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="60" cy="60" r="30" fill="#FF9494"/>
+    <text x="60" y="66" font-family="sans-serif" font-weight="700" font-size="18" fill="#fff" text-anchor="middle">V&amp;A</text>
+  </svg>
+</template>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&amp;family=Nunito:wght@400;600;700;800&amp;family=Caveat:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0}
+  @keyframes floatBlob{0%,100%{transform:translateY(0) translateX(0)}50%{transform:translateY(-22px) translateX(14px)}}
+  @keyframes floatBlobSlow{0%,100%{transform:translateY(0) translateX(0)}50%{transform:translateY(18px) translateX(-16px)}}
+  @keyframes popIn{from{opacity:0;transform:scale(.92) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+  @keyframes tickPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+</style>
+</helmet>
+
+<div style="min-height:100vh;width:100%;background:#FFF5E4;font-family:'Nunito',sans-serif;position:relative;overflow-x:hidden">
+
+  
+
+  <sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
+    <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;padding:{{ pagePadTop }}px 16px 40px;background:linear-gradient(160deg,#FFE3E1 0%,#FFF5E4 55%,#FFD1D1 100%)">
+      <div style="position:absolute;top:8%;left:8%;width:180px;height:180px;border-radius:50%;background:#FFD1D1;filter:blur(2px);opacity:.7;animation:floatBlob 7s ease-in-out infinite"></div>
+      <div style="position:absolute;bottom:10%;right:10%;width:220px;height:220px;border-radius:50%;background:#FF9494;opacity:.35;filter:blur(2px);animation:floatBlobSlow 9s ease-in-out infinite"></div>
+      <div style="position:absolute;top:55%;left:16%;width:80px;height:80px;border-radius:50%;background:#FFF5E4;opacity:.8;animation:floatBlob 6s ease-in-out infinite"></div>
+
+      <form onSubmit="{{ submitLogin }}" style="position:relative;z-index:2;width:100%;max-width:{{ cardMaxWidth }};background:rgba(255,255,255,0.85);backdrop-filter:blur(16px);border-radius:28px;padding:{{ cardPad }};box-shadow:0 20px 60px rgba(255,148,148,0.3);border:1px solid rgba(255,255,255,0.8);animation:popIn .5s ease both">
+        <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#FF9494,#FFD1D1);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;box-shadow:0 8px 20px rgba(255,148,148,0.4)">
+          <span style="font-family:'Quicksand',sans-serif;font-weight:700;font-size:20px;color:#fff">V&amp;A</span>
+        </div>
+        <h1 style="font-family:'Caveat',cursive;font-size:{{ titleFont }}px;font-weight:700;color:#7a4a4a;text-align:center;margin:0 0 4px">Our Love Story</h1>
+        <p style="text-align:center;color:#b98080;font-size:14px;margin:0 0 32px;font-weight:600">nơi lưu giữ mọi chuyện của tụi mình 🩷</p>
+
+        <label style="display:block;font-size:12px;font-weight:700;color:#9c6b6b;margin-bottom:6px">Tài khoản</label>
+        <input value="{{ username }}" onChange="{{ setUsername }}" placeholder="you@ourlove.com" style="width:100%;padding:13px 18px;border-radius:16px;border:2px solid #FFE3E1;background:#fff;font-size:14px;color:#5b3a3a;margin-bottom:16px;outline:none;font-family:'Nunito',sans-serif" style-focus="border-color:#FF9494">
+
+        <label style="display:block;font-size:12px;font-weight:700;color:#9c6b6b;margin-bottom:6px">Mật khẩu</label>
+        <input type="password" value="{{ password }}" onChange="{{ setPassword }}" placeholder="••••••••" style="width:100%;padding:13px 18px;border-radius:16px;border:2px solid #FFE3E1;background:#fff;font-size:14px;color:#5b3a3a;margin-bottom:28px;outline:none;font-family:'Nunito',sans-serif" style-focus="border-color:#FF9494">
+
+        <button type="submit" style="width:100%;padding:15px;border:none;border-radius:16px;background:linear-gradient(135deg,#FF9494,#ff7a7a);color:#fff;font-family:'Quicksand',sans-serif;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 10px 24px rgba(255,148,148,0.45);transition:all .2s" style-hover="transform:translateY(-3px) scale(1.02);box-shadow:0 14px 30px rgba(255,148,148,0.55)">Vào nhà thôi 🏡</button>
+
+        <p style="text-align:center;color:#c99;font-size:12px;margin:20px 0 0">chỉ mình mình và cậu biết mật khẩu này thôi nha</p>
+      </form>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ false }}">
+    <div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:{{ pagePadTop }}px 16px 40px;background:linear-gradient(180deg,#FFE3E1 0%,#FFF5E4 100%);text-align:center">
+      <div style="position:absolute;top:12%;right:12%;width:200px;height:200px;border-radius:50%;background:#FFD1D1;opacity:.6;filter:blur(1px);animation:floatBlobSlow 8s ease-in-out infinite"></div>
+      <div style="position:absolute;bottom:14%;left:10%;width:140px;height:140px;border-radius:50%;background:#FF9494;opacity:.3;animation:floatBlob 7s ease-in-out infinite"></div>
+
+      <p style="font-family:'Quicksand',sans-serif;font-weight:700;color:#c98080;letter-spacing:3px;text-transform:uppercase;font-size:13px;margin:0 0 12px;position:relative;z-index:2">bên nhau được</p>
+
+      <div style="display:flex;gap:{{ counterGap }}px;flex-wrap:wrap;justify-content:center;position:relative;z-index:2">
+        <div style="background:#fff;border-radius:24px;padding:{{ counterCardPad }};min-width:{{ counterMinW }}px;box-shadow:0 16px 40px rgba(255,148,148,0.22);animation:tickPulse 2s ease-in-out infinite">
+          <div style="font-family:'Quicksand',sans-serif;font-weight:700;font-size:{{ counterFont }}px;color:#FF9494;line-height:1">{{ counterDays }}</div>
+          <div style="font-size:13px;color:#a97a7a;font-weight:700;margin-top:6px">ngày</div>
+        </div>
+        <div style="background:#fff;border-radius:24px;padding:{{ counterCardPad }};min-width:{{ counterMinW }}px;box-shadow:0 16px 40px rgba(255,148,148,0.15)">
+          <div style="font-family:'Quicksand',sans-serif;font-weight:700;font-size:{{ counterFont }}px;color:#ffb0b0;line-height:1">{{ counterHours }}</div>
+          <div style="position:fixed;top:{{ navTop }}px;left:50%;transform:translateX(-50%);z-index:100;display:flex;gap:4px;background:rgba(255,255,255,0.75);backdrop-filter:blur(12px);padding:{{ navPad }};border-radius:999px;box-shadow:0 6px 24px rgba(255,148,148,0.28);border:1px solid rgba(255,255,255,0.6)">
+    
+    <div onClick="{{ goToHome }}" style="padding:{{ navBtnPad }};border-radius:999px;font-family:'Quicksand',sans-serif;font-weight:700;font-size:{{ navFont }}px;cursor:pointer;background:{{ navBg.home }};color:{{ navColor.home }};transition:all .2s">Home</div>
+    <div onClick="{{ goToEditor }}" style="padding:{{ navBtnPad }};border-radius:999px;font-family:'Quicksand',sans-serif;font-weight:700;font-size:{{ navFont }}px;cursor:pointer;background:{{ navBg.editor }};color:{{ navColor.editor }};transition:all .2s">Soạn bài</div>
+    <div onClick="{{ goToFeed }}" style="padding:{{ navBtnPad }};border-radius:999px;font-family:'Quicksand',sans-serif;font-weight:700;font-size:{{ navFont }}px;cursor:pointer;background:{{ navBg.feed }};color:{{ navColor.feed }};transition:all .2s">Feed</div>
+  </div><div style="font-size:13px;color:#c9a0a0;font-weight:700;margin-top:6px">giờ</div>
+        </div>
+        <div style="background:#fff;border-radius:24px;padding:{{ counterCardPad }};min-width:{{ counterMinW }}px;box-shadow:0 16px 40px rgba(255,148,148,0.15)">
+          <div style="font-family:'Quicksand',sans-serif;font-weight:700;font-size:{{ counterFont }}px;color:#ffb0b0;line-height:1">{{ counterMinutes }}</div>
+          <div style="font-size:13px;color:#c9a0a0;font-weight:700;margin-top:6px">phút</div>
+        </div>
+        <div style="background:#fff;border-radius:24px;padding:{{ counterCardPad }};min-width:{{ counterMinW }}px;box-shadow:0 16px 40px rgba(255,148,148,0.15)">
+          <div style="font-family:'Quicksand',sans-serif;font-weight:700;font-size:{{ counterFont }}px;color:#ffb0b0;line-height:1">{{ counterSeconds }}</div>
+          <div style="font-size:13px;color:#c9a0a0;font-weight:700;margin-top:6px">giây</div>
+        </div>
+      </div>
+
+      <p style="font-family:'Caveat',cursive;font-size:{{ loveQuoteFont }}px;color:#8a5a5a;margin:28px 0 0;position:relative;z-index:2">và vẫn còn yêu nhau mỗi giây mỗi phút 🩷</p>
+      <p style="color:#c99;font-size:13px;margin:8px 0 0;font-weight:600;position:relative;z-index:2">bắt đầu từ 06.06.2021</p>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isEditor }}" hint-placeholder-val="{{ false }}">
+    <div style="min-height:100vh;padding:{{ pagePadTop }}px {{ pagePadSide }}px 60px;display:flex;justify-content:center;background:#FFF5E4">
+      <div style="width:100%;max-width:760px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;gap:12px;flex-wrap:wrap">
+          <h1 style="font-family:'Quicksand',sans-serif;font-weight:700;font-size:{{ titleFont }}px;color:#7a4a4a;margin:0">Viết một kỷ niệm mới</h1>
+          <button style="border:none;background:linear-gradient(135deg,#FF9494,#ff7a7a);color:#fff;font-family:'Quicksand',sans-serif;font-weight:700;font-size:14px;padding:11px 24px;border-radius:14px;cursor:pointer;box-shadow:0 8px 20px rgba(255,148,148,0.4)" style-hover="transform:translateY(-2px)">Lưu bài viết</button>
+        </div>
+
+        <input value="{{ title }}" onChange="{{ setTitle }}" placeholder="Tiêu đề kỷ niệm hôm nay..." style="width:100%;padding:18px 22px;border-radius:18px;border:2px solid #FFE3E1;background:#fff;font-family:'Quicksand',sans-serif;font-weight:700;font-size:20px;color:#5b3a3a;margin-bottom:16px;outline:none" style-focus="border-color:#FF9494">
+
+        <div style="display:flex;flex-direction:{{ editorRowDir }};gap:14px;margin-bottom:16px;flex-wrap:wrap">
+          <div style="flex:1;min-width:200px">
+            <label style="display:block;font-size:12px;font-weight:700;color:#9c6b6b;margin-bottom:6px">Category</label>
+            <select value="{{ category }}" onChange="{{ setCategory }}" style="width:100%;padding:13px 16px;border-radius:14px;border:2px solid #FFE3E1;background:#fff url() ;font-size:14px;color:#5b3a3a;font-weight:700;outline:none;font-family:'Nunito',sans-serif">
+              <sc-for list="{{ categoryOptions }}" as="cat" hint-placeholder-count="5">
+                <option value="{{ cat }}">{{ cat }}</option>
+              </sc-for>
+            </select>
+          </div>
+          <div style="flex:2;min-width:240px">
+            <label style="display:block;font-size:12px;font-weight:700;color:#9c6b6b;margin-bottom:6px">Tags (cách nhau bởi dấu phẩy)</label>
+            <input value="{{ tagsInput }}" onChange="{{ setTagsInput }}" placeholder="#foodie, #cuoituan" style="width:100%;padding:13px 16px;border-radius:14px;border:2px solid #FFE3E1;background:#fff;font-size:14px;color:#5b3a3a;outline:none;font-family:'Nunito',sans-serif" style-focus="border-color:#FF9494">
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;min-height:20px">
+          <sc-for list="{{ tagChips }}" as="tag" hint-placeholder-count="0">
+            <span style="background:#FFE3E1;color:#c05a5a;font-size:12px;font-weight:700;padding:6px 14px;border-radius:999px">{{ tag }}</span>
+          </sc-for>
+        </div>
+
+        <div style="position:fixed;top:{{ navTop }}px;left:50%;transform:translateX(-50%);z-index:100;display:flex;gap:4px;background:rgba(255,255,255,0.75);backdrop-filter:blur(12px);padding:{{ navPad }};border-radius:999px;box-shadow:0 6px 24px rgba(255,148,148,0.28);border:1px solid rgba(255,255,255,0.6)">
+    
+    <div onClick="{{ goToHome }}" style="padding:{{ navBtnPad }};border-radius:999px;font-family:'Quicksand',sans-serif;font-weight:700;font-size:{{ navFont }}px;cursor:pointer;background:{{ navBg.home }};color:{{ navColor.home }};transition:all .2s">Home</div>
+    <div onClick="{{ goToEditor }}" style="padding:{{ navBtnPad }};border-radius:999px;font-family:'Quicksand',sans-serif;font-weight:700;font-size:{{ navFont }}px;cursor:pointer;background:{{ navBg.editor }};color:{{ navColor.editor }};transition:all .2s">Soạn bài</div>
+    <div onClick="{{ goToFeed }}" style="padding:{{ navBtnPad }};border-radius:999px;font-family:'Quicksand',sans-serif;font-weight:700;font-size:{{ navFont }}px;cursor:pointer;background:{{ navBg.feed }};color:{{ navColor.feed }};transition:all .2s">Feed</div>
+  </div><label style="display:block;font-size:12px;font-weight:700;color:#9c6b6b;margin-bottom:8px">Nội dung</label>
+        <div style="background:#fff;border-radius:18px 18px 0 0;border:2px solid #FFE3E1;border-bottom:none;padding:10px 14px;display:flex;gap:6px">
+          <button onMouseDown="{{ execBold }}" style="border:none;background:#FFE3E1;width:34px;height:34px;border-radius:10px;font-weight:800;color:#7a4a4a;cursor:pointer;font-family:'Quicksand',sans-serif" style-hover="background:#FFD1D1">B</button>
+          <button onMouseDown="{{ execItalic }}" style="border:none;background:#FFE3E1;width:34px;height:34px;border-radius:10px;font-weight:700;font-style:italic;color:#7a4a4a;cursor:pointer;font-family:'Quicksand',sans-serif" style-hover="background:#FFD1D1">I</button>
+          <button onMouseDown="{{ execUnderline }}" style="border:none;background:#FFE3E1;width:34px;height:34px;border-radius:10px;font-weight:700;text-decoration:underline;color:#7a4a4a;cursor:pointer;font-family:'Quicksand',sans-serif" style-hover="background:#FFD1D1">U</button>
+          <button onMouseDown="{{ execList }}" style="border:none;background:#FFE3E1;width:34px;height:34px;border-radius:10px;font-weight:700;color:#7a4a4a;cursor:pointer;font-family:'Quicksand',sans-serif" style-hover="background:#FFD1D1">≡</button>
+        </div>
+        <div ref="{{ contentRef }}" contentEditable="true" suppressContentEditableWarning="true" style="min-height:280px;background:#fff;border-radius:0 0 18px 18px;border:2px solid #FFE3E1;padding:22px;font-size:15px;line-height:1.7;color:#5b3a3a;outline:none">Hôm nay tụi mình...</div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isFeed }}" hint-placeholder-val="{{ false }}">
+    <div style="min-height:100vh;padding:{{ pagePadTop }}px {{ pagePadSide }}px 60px;background:#FFF5E4">
+      <div style="max-width:1080px;margin:0 auto">
+        <h1 style="font-family:'Quicksand',sans-serif;font-weight:700;font-size:{{ titleFont }}px;color:#7a4a4a;margin:0 0 20px;text-align:center">Nhật ký của tụi mình</h1>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:32px">
+          <sc-for list="{{ filterOptions }}" as="opt" hint-placeholder-count="5">
+            <div onClick="{{ opt.onClick }}" style="padding:9px 20px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;background:{{ opt.bg }};color:{{ opt.color }};font-family:'Quicksand',sans-serif;transition:all .2s">{{ opt.label }}</div>
+          </sc-for>
+        </div>
+
+        <div style="display:grid;grid-template-columns:{{ feedCols }};gap:{{ feedGap }}px">
+          <sc-for list="{{ filteredPosts }}" as="post" hint-placeholder-count="6">
+            <div onClick="{{ post.onClick }}" style="background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(255,148,148,0.15);cursor:pointer;transition:transform .2s" style-hover="transform:translateY(-6px)">
+              <div style="aspect-ratio:1;width:100%;background:{{ post.stripe }};display:flex;align-items:center;justify-content:center;position:relative">
+                <span style="position:absolute;top:12px;left:12px;background:rgba(255,255,255,0.85);color:#c05a5a;font-size:11px;font-weight:700;padding:5px 12px;border-radius:999px">{{ post.category }}</span>
+                <span style="font-family:ui-monospace,monospace;font-size:11px;color:rgba(122,74,74,0.55)">ảnh kỷ niệm</span>
+              </div>
+              <div style="padding:16px 18px">
+                <h3 style="font-family:'Quicksand',sans-serif;font-weight:700;font-size:15px;color:#5b3a3a;margin:0 0 6px;line-height:1.35">{{ post.title }}</h3>
+                <p style="font-size:12.5px;color:#b18a8a;margin:0 0 10px;line-height:1.5">{{ post.excerpt }}</p>
+                <div style="display:flex;gap:6px;flex-wrap:wrap">
+                  <sc-for list="{{ post.tags }}" as="tag" hint-placeholder-count="2">
+                    <span style="font-size:11px;color:#d68a8a;font-weight:600">{{ tag }}</span>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div><div style="position:fixed;top:{{ navTop }}px;left:50%;transform:translateX(-50%);z-index:100;display:flex;gap:4px;background:rgba(255,255,255,0.75);backdrop-filter:blur(12px);padding:{{ navPad }};border-radius:999px;box-shadow:0 6px 24px rgba(255,148,148,0.28);border:1px solid rgba(255,255,255,0.6)">
+    
+    <div onClick="{{ goToHome }}" style="padding:{{ navBtnPad }};border-radius:999px;font-family:'Quicksand',sans-serif;font-weight:700;font-size:{{ navFont }}px;cursor:pointer;background:{{ navBg.home }};color:{{ navColor.home }};transition:all .2s">Home</div>
+    <div onClick="{{ goToEditor }}" style="padding:{{ navBtnPad }};border-radius:999px;font-family:'Quicksand',sans-serif;font-weight:700;font-size:{{ navFont }}px;cursor:pointer;background:{{ navBg.editor }};color:{{ navColor.editor }};transition:all .2s">Soạn bài</div>
+    <div onClick="{{ goToFeed }}" style="padding:{{ navBtnPad }};border-radius:999px;font-family:'Quicksand',sans-serif;font-weight:700;font-size:{{ navFont }}px;cursor:pointer;background:{{ navBg.feed }};color:{{ navColor.feed }};transition:all .2s">Feed</div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+    <div style="min-height:100vh;padding:{{ pagePadTop }}px {{ pagePadSide }}px 60px;background:#FFF5E4;display:flex;justify-content:center">
+      <div style="width:100%;max-width:720px">
+        <div onClick="{{ goToFeed }}" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:#c05a5a;font-weight:700;font-size:13px;margin-bottom:20px;font-family:'Quicksand',sans-serif">&larr; Quay lại Feed</div>
+
+        <div style="aspect-ratio:16/9;width:100%;border-radius:24px;background:{{ selectedPost.stripe }};display:flex;align-items:center;justify-content:center;margin-bottom:28px;position:relative">
+          <span style="position:absolute;top:16px;left:16px;background:rgba(255,255,255,0.85);color:#c05a5a;font-size:12px;font-weight:700;padding:6px 14px;border-radius:999px">{{ selectedPost.category }}</span>
+          <span style="font-family:ui-monospace,monospace;font-size:13px;color:rgba(122,74,74,0.55)">ảnh kỷ niệm</span>
+        </div>
+
+        <h1 style="font-family:'Quicksand',sans-serif;font-weight:700;font-size:{{ detailTitleFont }}px;color:#5b3a3a;margin:0 0 14px;line-height:1.25">{{ selectedPost.title }}</h1>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px">
+          <sc-for list="{{ selectedPost.tags }}" as="tag" hint-placeholder-count="2">
+            <span style="background:#FFE3E1;color:#c05a5a;font-size:12px;font-weight:700;padding:6px 14px;border-radius:999px">{{ tag }}</span>
+          </sc-for>
+        </div>
+
+        <p style="font-size:16px;line-height:1.85;color:#7a5555;margin:0">{{ selectedPost.excerpt }}</p>
+
+        <div style="position:fixed;top:{{ navTop }}px;left:50%;transform:translateX(-50%);z-index:100;display:flex;gap:4px;background:rgba(255,255,255,0.75);backdrop-filter:blur(12px);padding:{{ navPad }};border-radius:999px;box-shadow:0 6px 24px rgba(255,148,148,0.28);border:1px solid rgba(255,255,255,0.6)">
+          <div onClick="{{ goToHome }}" style="padding:{{ navBtnPad }};border-radius:999px;font-family:'Quicksand',sans-serif;font-weight:700;font-size:{{ navFont }}px;cursor:pointer;background:{{ navBg.home }};color:{{ navColor.home }};transition:all .2s">Home</div>
+          <div onClick="{{ goToEditor }}" style="padding:{{ navBtnPad }};border-radius:999px;font-family:'Quicksand',sans-serif;font-weight:700;font-size:{{ navFont }}px;cursor:pointer;background:{{ navBg.editor }};color:{{ navColor.editor }};transition:all .2s">Soạn bài</div>
+          <div onClick="{{ goToFeed }}" style="padding:{{ navBtnPad }};border-radius:999px;font-family:'Quicksand',sans-serif;font-weight:700;font-size:{{ navFont }}px;cursor:pointer;background:{{ navBg.feed }};color:{{ navColor.feed }};transition:all .2s">Feed</div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  START = new Date('2021-06-06T00:00:00').getTime();
+  contentRef = React.createRef();
+
+  state = {
+    screen: 'login',
+    now: Date.now(),
+    username: '',
+    password: '',
+    title: '',
+    category: 'Hẹn hò',
+    tagsInput: '',
+    activeCategory: 'Tất cả',
+    selectedPost: null,
+    vw: typeof window !== 'undefined' ? window.innerWidth : 1200
+  };
+
+  categories = ['Hẹn hò', 'Kỷ niệm', 'Du lịch', 'Ăn uống', 'Bất ngờ'];
+
+  swatches = ['#FFD1D1', '#FFE3E1', '#FF9494', '#FFF0E0'];
+
+  posts = [
+    { title: 'Buổi hẹn đầu tiên suýt trễ giờ', category: 'Hẹn hò', tags: ['#lanuong', '#trehen'], excerpt: 'Ai bảo con gái luôn đúng giờ, tại tại tại đường tắc thôi!' },
+    { title: 'Sinh nhật bất ngờ giữa đêm mưa', category: 'Bất ngờ', tags: ['#surprise', '#mua'], excerpt: 'Ướt hết cả bánh kem nhưng vui thì vẫn cứ vui.' },
+    { title: 'Đà Lạt 3 ngày 2 đêm', category: 'Du lịch', tags: ['#dalat', '#roadtrip'], excerpt: 'Lạc đường 4 lần, cãi nhau 1 lần, ôm nhau cả chuyến.' },
+    { title: 'Nấu ăn thất bại nhưng vui', category: 'Ăn uống', tags: ['#nauan', '#chay'], excerpt: 'Món bún riêu thành... súp bí ẩn, gọi ship cho lành.' },
+    { title: 'Tròn 1 năm yêu nhau', category: 'Kỷ niệm', tags: ['#1year', '#anniversary'], excerpt: '365 ngày, không biết bao nhiêu lần cười muốn xỉu.' },
+    { title: 'Đi phượt Hà Giang', category: 'Du lịch', tags: ['#hagiang', '#phuot'], excerpt: 'Xe máy hết xăng giữa đèo, tình yêu thì không bao giờ cạn.' },
+    { title: 'Tối xem phim dở tệ ở nhà', category: 'Hẹn hò', tags: ['#movienight'], excerpt: 'Phim chán nhưng bắp rang thì cháy, thế là huề.' },
+    { title: 'Ăn lẩu giữa trời lạnh', category: 'Ăn uống', tags: ['#lau', '#dongi'], excerpt: 'Cay đến chảy nước mắt mà vẫn gắp thêm cho nhau.' },
+    { title: 'Kỷ niệm 100 ngày bên nhau', category: 'Kỷ niệm', tags: ['#100days'], excerpt: 'Viết thiệp tay xong tay mỏi rã rời, nhưng đáng.' }
+  ].map((p, i) => ({ ...p, stripe: this.swatchStripe(i) }));
+
+  swatchStripe(i) {
+    const c = this.swatches[i % this.swatches.length];
+    return `repeating-linear-gradient(135deg, ${c} 0px, ${c} 14px, #ffffff 14px, #ffffff 16px)`;
+  }
+
+  componentDidMount() {
+    this._timer = setInterval(() => this.setState({ now: Date.now() }), 1000);
+    this._onResize = () => this.setState({ vw: window.innerWidth });
+    window.addEventListener('resize', this._onResize);
+    this.setState({ vw: window.innerWidth });
+  }
+  componentWillUnmount() {
+    clearInterval(this._timer);
+    window.removeEventListener('resize', this._onResize);
+  }
+
+  pad(n) { return String(n).padStart(2, '0'); }
+
+  renderVals() {
+    const s = this.state;
+    const isMobile = s.vw <= 640;
+    const isTablet = s.vw > 640 && s.vw <= 900;
+    const r = {
+      navTop: isMobile ? 10 : 18,
+      navPad: isMobile ? '5px' : '6px',
+      navBtnPad: isMobile ? '7px 11px' : '9px 18px',
+      navFont: isMobile ? 11 : 13,
+      pagePadTop: isMobile ? 78 : 100,
+      pagePadSide: isMobile ? 16 : (isTablet ? 24 : 32),
+      cardMaxWidth: isMobile ? '94vw' : 400,
+      cardPad: isMobile ? '32px 24px' : '48px 40px',
+      titleFont: isMobile ? 34 : 44,
+      counterCardPad: isMobile ? '18px 16px' : '28px 30px',
+      counterFont: isMobile ? 32 : 56,
+      counterGap: isMobile ? 10 : 20,
+      counterMinW: isMobile ? 72 : 120,
+      feedCols: isMobile ? '1fr' : (isTablet ? 'repeat(2,1fr)' : 'repeat(3,1fr)'),
+      feedGap: isMobile ? 14 : 22,
+      editorRowDir: isMobile ? 'column' : 'row',
+      detailTitleFont: isMobile ? 24 : 32,
+      loveQuoteFont: isMobile ? 20 : 30
+    };
+    const diff = Math.max(0, s.now - this.START);
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const minutes = Math.floor((diff % 3600000) / 60000);
+    const seconds = Math.floor((diff % 60000) / 1000);
+
+    const activeBg = '#FF9494', activeColor = '#fff', idleBg = 'transparent', idleColor = '#a97a7a';
+    const navBg = {}, navColor = {};
+    ['login', 'home', 'editor', 'feed'].forEach(k => {
+      navBg[k] = s.screen === k ? activeBg : idleBg;
+      navColor[k] = s.screen === k ? activeColor : idleColor;
+    });
+
+    const tagChips = (s.tagsInput || '').split(',').map(t => t.trim()).filter(Boolean);
+
+    const filterOptions = ['Tất cả', ...this.categories].map(cat => ({
+      label: cat,
+      bg: cat === s.activeCategory ? '#FF9494' : '#FFE3E1',
+      color: cat === s.activeCategory ? '#fff' : '#c05a5a',
+      onClick: () => this.setState({ activeCategory: cat })
+    }));
+    const basePosts = s.activeCategory === 'Tất cả' ? this.posts : this.posts.filter(p => p.category === s.activeCategory);
+    const filteredPosts = basePosts.map(p => ({ ...p, onClick: () => this.setState({ selectedPost: p, screen: 'detail' }) }));
+
+    return {
+      isLogin: s.screen === 'login',
+      isHome: s.screen === 'home',
+      isEditor: s.screen === 'editor',
+      isFeed: s.screen === 'feed',
+      isDetail: s.screen === 'detail',
+      selectedPost: s.selectedPost || this.posts[0],
+      goToLogin: () => this.setState({ screen: 'login' }),
+      goToHome: () => this.setState({ screen: 'home' }),
+      goToEditor: () => this.setState({ screen: 'editor' }),
+      goToFeed: () => this.setState({ screen: 'feed' }),
+      navBg, navColor,
+
+      username: s.username,
+      setUsername: (e) => this.setState({ username: e.target.value }),
+      password: s.password,
+      setPassword: (e) => this.setState({ password: e.target.value }),
+      submitLogin: (e) => { e.preventDefault(); this.setState({ screen: 'home' }); },
+
+      counterDays: days,
+      counterHours: this.pad(hours),
+      counterMinutes: this.pad(minutes),
+      counterSeconds: this.pad(seconds),
+
+      title: s.title,
+      setTitle: (e) => this.setState({ title: e.target.value }),
+      category: s.category,
+      setCategory: (e) => this.setState({ category: e.target.value }),
+      categoryOptions: this.categories,
+      tagsInput: s.tagsInput,
+      setTagsInput: (e) => this.setState({ tagsInput: e.target.value }),
+      tagChips,
+      contentRef: this.contentRef,
+      execBold: (e) => { e.preventDefault(); document.execCommand('bold'); },
+      execItalic: (e) => { e.preventDefault(); document.execCommand('italic'); },
+      execUnderline: (e) => { e.preventDefault(); document.execCommand('underline'); },
+      execList: (e) => { e.preventDefault(); document.execCommand('insertUnorderedList'); },
+
+      filterOptions,
+      filteredPosts,
+      isMobile,
+      ...r
+    };
+  }
+}
+
+</script>
+</body>
+</html>

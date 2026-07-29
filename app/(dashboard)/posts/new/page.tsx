@@ -11,6 +11,7 @@ export default function NewPostPage() {
       initial={{
         title: "",
         content: "",
+        coverUrl: null,
         category: DEFAULT_CATEGORY,
         tags: [],
         published: false,

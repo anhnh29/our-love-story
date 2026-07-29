@@ -25,6 +25,7 @@ export default async function EditPostPage({
         id: post.id,
         title: post.title,
         content: post.content,
+        coverUrl: post.coverUrl,
         category: (post.category as Category) ?? DEFAULT_CATEGORY,
         tags: post.tags,
         published: post.published,

@@ -8,11 +8,11 @@ export const APP_NAME =
   process.env.NEXT_PUBLIC_APP_NAME?.trim() || "Our Love Story";
 
 export const COUPLE_INITIALS =
-  process.env.NEXT_PUBLIC_COUPLE_INITIALS?.trim() || "V&A";
+  process.env.NEXT_PUBLIC_COUPLE_INITIALS?.trim() || "H&H";
 
 /** ISO date (YYYY-MM-DD) the relationship started — drives the home counter. */
 export const ANNIVERSARY_DATE =
-  process.env.NEXT_PUBLIC_ANNIVERSARY_DATE?.trim() || "2021-06-06";
+  process.env.NEXT_PUBLIC_ANNIVERSARY_DATE?.trim() || "2026-04-12";
 
 /** Milliseconds since epoch for the anniversary, at local midnight. */
 export function anniversaryStart(): number {

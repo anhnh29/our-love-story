@@ -1,4 +1,4 @@
-# Our Studio
+# Our Story
 
 Next.js fullstack base: session auth với 2 tài khoản cứng, soạn thảo rich text
 (ảnh/video), upload thẳng lên Cloudflare R2 qua presigned URL.
@@ -130,6 +130,51 @@ của Vercel, kể cả video ~100MB.
 
 HTML từ TipTap được lọc bằng `sanitize-html` **ở server trước khi lưu DB**
 (`lib/sanitize.ts`), vì nội dung này được render lại bằng `dangerouslySetInnerHTML`.
+
+### PWA (installable, offline fallback)
+
+Triển khai theo `.claude/plans/plan-pwa.md`, nhưng dùng **Serwist**
+(`@serwist/turbopack`) thay vì `next-pwa`/`@ducanh2912/next-pwa` như plan gốc đề
+xuất — lý do: Next.js 16 chạy **Turbopack mặc định** cho cả `dev` lẫn `build`,
+còn next-pwa chỉ hoạt động qua webpack plugin nên không tương thích. Serwist có
+nhánh Turbopack-native: service worker được build theo yêu cầu qua một route
+handler thay vì ghi `public/sw.js` lúc build.
+
+```
+next.config.ts                    withSerwist(nextConfig)
+app/serwist/[path]/route.ts       build & serve service worker on demand
+app/sw.ts                         nội dung service worker + runtimeCaching
+app/manifest.ts                   Web App Manifest (typed, tự inject <link>)
+app/apple-icon.tsx                icon 180×180 cho iOS (quy ước file Next.js)
+app/icons/icon-{192,512,maskable-512}/route.tsx   icon cho manifest, generate bằng next/og
+app/offline/page.tsx              fallback khi mất mạng
+components/pwa-icon.tsx           JSX icon dùng chung, không cần asset nhị phân
+```
+
+**Quy tắc cache** (`app/sw.ts`), đúng yêu cầu không đổi của plan gốc — auth/posts/upload
+luôn `NetworkOnly`:
+
+- `/api/(auth|posts|upload)` → `NetworkOnly` — không bao giờ cache. Đây là rule
+  bắt buộc, ghi đè lên rule `/api/*` mặc định (nới lỏng hơn) của `defaultCache`.
+- `/posts` → `NetworkFirst` (timeout 5s) — đọc lại nhanh khi mạng chậm/mất.
+- Còn lại: `defaultCache` của Serwist (font, ảnh tĩnh, RSC payload, HTML...).
+- Trong `next dev`: toàn bộ ép về `NetworkOnly` để tránh cache gây rối lúc code.
+
+> **Bẫy đã gặp khi build rule này:** matcher dạng `RegExp` trong Serwist được
+> test bằng `regExp.exec(url.href)` — tức là **toàn bộ URL** (`http://host/api/posts`),
+> không phải riêng `pathname`. Một regex neo `^` như `/^\/api\//` sẽ **không bao giờ
+> khớp** và rule âm thầm rơi xuống rule mặc định phía sau — từng khiến `/api/posts`
+> bị cache dù code "trông đúng". Vì vậy các matcher trong `app/sw.ts` dùng hàm nhận
+> `{ url, sameOrigin }` và tự so `pathname`, giống cách `defaultCache` của Serwist
+> tự viết, thay vì regex.
+
+**Test offline/precache phải chạy bằng `pnpm build && pnpm start`, không phải
+`pnpm dev`** — kể cả với Turbopack, `next dev` không có thư mục build tĩnh để
+Serwist quét, nên precache manifest luôn rỗng và fallback `/offline` sẽ không
+kích hoạt trong dev.
+
+Icon là placeholder tạo bằng `next/og` (`components/pwa-icon.tsx`), không phải
+ảnh thật — thay bằng artwork thật của studio khi có.
 
 ---
 
