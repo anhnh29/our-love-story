@@ -39,7 +39,7 @@ export default function LoginPage() {
         </Suspense>
 
         <p className="mt-5 text-center text-xs text-ink-faint/80">
-          chỉ mình mình và cậu biết mật khẩu này thôi nha
+          không phận sự miễn vào
         </p>
       </div>
     </main>
